@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080c18">
+<title>HAIDER & WATOOT | للألعاب الإلكترونية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#080c18;--panel:#111a2b;--cyan:#00e5ff;
+  --orange:#ff8a00;--white:#f5f8ff;--muted:#9aa9c0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:'Cairo',sans-serif;overflow-x:hidden
+}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.topline{height:4px;background:linear-gradient(90deg,var(--orange),var(--cyan),#a855f7)}
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,12,24,.94);backdrop-filter:blur(16px);
+  border-bottom:1px solid #1c2c40
+}
+.nav{
+  max-width:1200px;margin:auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{
+  width:48px;height:48px;border-radius:15px;
+  display:grid;place-items:center;font-size:22px;font-weight:900;
+  color:#07111d;background:linear-gradient(135deg,var(--cyan),#fff);
+  box-shadow:0 0 22px #00e5ff55
+}
+.logo strong{display:block;font-size:17px;letter-spacing:1px}
+.logo small{display:block;color:var(--muted);font-size:10px}
+.nav-links{display:flex;gap:22px;color:#c4d1e2;font-size:13px}
+.nav-links a:hover{color:var(--cyan)}
+.nav-btn{
+  background:linear-gradient(100deg,var(--orange),#ffc04d);
+  color:#16100a;padding:10px 17px;border-radius:12px;font-weight:900;
+  font-size:12px
+}
+.hero{
+  max-width:1200px;margin:25px auto 0;padding:0 20px
+}
+.hero-box{
+  min-height:450px;position:relative;overflow:hidden;border-radius:27px;
+  border:1px solid #24384d;background:#111a2b
+}
+.slides{position:absolute;inset:0}
+.slide{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transition:opacity .65s ease;
+  background-size:cover;background-position:center;
+}
+.slide.active{opacity:1;visibility:visible}
+.slide:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,10,20,.12),rgba(5,10,20,.94) 75%),
+  linear-gradient(0deg,rgba(5,10,20,.8),transparent 60%)
+}
+.slide-content{
+  position:relative;z-index:2;max-width:650px;
+  padding:75px 55px 70px
+}
+.tag{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:7px 13px;border-radius:30px;
+  color:var(--cyan);border:1px solid #00e5ff66;
+  background:#00e5ff12;font-size:12px;font-weight:800
+}
+.slide h1{font-size:clamp(32px,5vw,57px);line-height:1.35;margin:18px 0 12px}
+.slide h1 span{color:var(--cyan);text-shadow:0 0 25px #00e5ff55}
+.slide p{color:#c4d0df;line-height:2;font-size:15px;max-width:500px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.primary-btn,.secondary-btn{
+  padding:12px 20px;border-radius:12px;font-weight:900;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px
+}
+.primary-btn{background:linear-gradient(100deg,var(--cyan),#7af4ff);color:#06131c}
+.secondary-btn{border:1px solid #64748b;color:white;background:#101a2b}
+.slider-arrow{
+  position:absolute;z-index:5;top:50%;transform:translateY(-50%);
+  width:43px;height:43px;border-radius:50%;border:1px solid #ffffff55;
+  background:#07111dcc;color:white;font-size:24px
+}
+.slider-arrow:hover{background:var(--cyan);color:#06131c}
+.prev{right:16px}.next{left:16px}
+.dots{position:absolute;z-index:5;bottom:20px;right:50%;
+transform:translateX(50%);display:flex;gap:8px}
+.dot{width:9px;height:9px;border-radius:20px;background:#ffffff66;border:0}
+.dot.active{width:27px;background:var(--cyan)}
+.floating-sticker{
+  position:absolute;z-index:4;left:35px;top:30px;
+  background:linear-gradient(135deg,var(--orange),#ffd16b);
+  color:#1b1308;padding:12px 16px;border-radius:15px;
+  transform:rotate(-7deg);font-size:12px;font-weight:900;
+  box-shadow:0 10px 30px #0008
+}
+.section{max-width:1200px;margin:65px auto 0;padding:0 20px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  gap:15px;margin-bottom:22px
+}
+.eyebrow{color:var(--orange);font-size:11px;font-weight:900;letter-spacing:2px}
+.section h2{font-size:27px;margin:4px 0}
+.section-head p{color:var(--muted);font-size:12px;margin:0}
+.platforms{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:12px
+}
+.platform{
+  background:linear-gradient(145deg,#17243a,#0d1423);
+  border:1px solid #263c53;border-radius:17px;padding:18px 10px;
+  text-align:center;color:white;transition:.25s
+}
+.platform b{display:block;font-size:23px;color:var(--cyan)}
+.platform span{font-size:11px;color:#aabbd0}
+.platform:hover,.platform.selected{
+  border-color:var(--cyan);transform:translateY(-4px);
+  box-shadow:0 8px 25px #00e5ff18
+}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.filter{
+  background:#121d2e;color:#bdc9d9;border:1px solid #293b50;
+  padding:9px 16px;border-radius:30px;font-size:12px
+}
+.filter.active,.filter:hover{
+  background:var(--cyan);color:#06131c;border-color:var(--cyan);font-weight:900
+}
+.search-wrap{margin:18px 0 22px;position:relative}
+.search-wrap input{
+  width:100%;background:#111a2b;border:1px solid #293b50;
+  padding:15px 48px 15px 15px;border-radius:14px;color:white;
+  outline:none;font-size:13px
+}
+.search-wrap input:focus{border-color:var(--cyan)}
+.search-icon{position:absolute;right:17px;top:12px;font-size:19px}
+.games-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px
+}
+.game-card{
+  background:linear-gradient(155deg,#172338,#0e1524);
+  border:1px solid #24374e;border-radius:18px;overflow:hidden;
+  transition:.25s;position:relative
+}
+.game-card:hover{transform:translateY(-6px);border-color:#00dff0;box-shadow:0 15px 35px #0006}
+.game-art{
+  height:165px;position:relative;background-size:cover;background-position:center;
+  display:flex;align-items:end;padding:14px;isolation:isolate
+}
+.game-art:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#08101e,transparent 90%)
+}
+.game-art strong{font-size:19px;text-shadow:0 2px 10px #000}
+.game-label{
+  position:absolute;top:11px;right:11px;background:var(--orange);
+  color:#201306;font-size:10px;font-weight:900;padding:5px 9px;border-radius:20px
+}
+.game-info{padding:14px}
+.game-info h3{font-size:15px;margin:0 0 7px}
+.game-info p{color:var(--muted);font-size:11px;margin:0 0 13px}
+.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.console-label{font-size:10px;color:var(--cyan);font-weight:800}
+.order-btn{
+  background:#00e5ff;color:#06131c;border:0;border-radius:9px;
+  padding:8px 11px;font-size:10px;font-weight:900
+}
+.order-btn:hover{background:white}
+.empty{display:none;text-align:center;color:var(--muted);padding:35px}
+.features{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px
+}
+.feature{
+  background:#111a2b;border:1px solid #25384d;border-radius:17px;
+  padding:22px
+}
+.feature .emoji{font-size:27px}
+.feature h3{font-size:15px;margin:10px 0 5px}
+.feature p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
+.contact{
+  margin-top:65px;padding:45px 20px;text-align:center;
+  background:radial-gradient(ellipse at top,#123248,#0b1322 65%);
+  border-top:1px solid #234258
+}
+.contact h2{font-size:28px;margin:8px}
+.contact p{color:#b3c2d4;font-size:13px}
+.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.whatsapp{
+  display:inline-block;background:#20c96b;color:#052313;
+  padding:12px 20px;border-radius:12px;font-weight:900;font-size:13px
+}
+footer{
+  text-align:center;padding:20px;color:#71839a;font-size:11px;
+  border-top:1px solid #1c2b3e
+}
+@media(max-width:850px){
+ .games-grid{grid-template-columns:repeat(3,1fr)}
+ .slide-content{padding:65px 45px}
+ .nav-links{display:none}
+}
+@media(max-width:600px){
+ .nav{padding:10px 13px}.logo strong{font-size:14px}
+ .logo-mark{width:40px;height:40px}
+ .nav-btn{padding:9px 11px;font-size:10px}
+ .hero{padding:0 12px;margin-top:14px}
+ .hero-box{min-height:440px}
+ .slide-content{padding:75px 28px 65px}
+ .slide h1{font-size:34px}
+ .slide p{font-size:13px}
+ .floating-sticker{left:17px;top:17px}
+ .platforms{grid-template-columns:repeat(3,1fr)}
+ .section{padding:0 13px;margin-top:48px}
+ .section h2{font-size:22px}
+ .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .game-art{height:130px;padding:10px}
+ .game-art strong{font-size:15px}
+ .game-info{padding:11px}
+ .game-info h3{font-size:13px}
+ .game-info p{font-size:10px}
+ .order-btn{padding:7px 8px;font-size:9px}
+ .features{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+ <nav class="nav">
+  <a class="logo" href="#">
+   <div class="logo-mark">HW</div>
+   <div><strong>HAIDER & WATOOT</strong><small>مؤسسة حيدر وتوت للألعاب الإلكترونية</small></div>
+  </a>
+  <div class="nav-links">
+   <a href="#home">الرئيسية</a>
+   <a href="#platforms">الأجهزة</a>
+   <a href="#games">الألعاب</a>
+   <a href="#contact">اتصل بنا</a>
+  </div>
+  <a class="nav-btn" href="#games">اكتشف الألعاب ←</a>
+ </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-box">
+  <div class="slides" id="slides">
+   <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1500&q=85')">
+    <div class="slide-content">
+     <span class="tag">⚡ عالم الألعاب بين إيديك</span>
+     <h1>عِش المتعة<br>مع <span>HAIDER & WATOOT</span></h1>
+     <p>اكتشف مجموعة ألعاب متنوعة لأجهزة بلايستيشن من PS1 إلى PS5. اختار لعبتك وخلي المغامرة تبدأ!</p>
+     <div class="hero-actions"><a class="primary-btn" href="#games">🎮 تصفح الألعاب</a><a class="secondary-btn" href="#contact">تواصل ويانا</a></div>
+    </div>
+   </div>
+   <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=1500&q=85')">
+    <div class="slide-content">
+     <span class="tag">🔥 اختار جهازك المفضل</span>
+     <h1>من الذكريات<br>إلى <span>الجيل الجديد</span></h1>
+     <p>ألعاب متنوعة ومغامرات لا تنتهي على مختلف أجهزة PlayStation.</p>
+     <div class="hero-actions"><a class="primary-btn" href="#platforms">اختار جهازك</a></div>
+    </div>
+   </div>
+   <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1500&q=85')">
+    <div class="slide-content">
+     <span class="tag">🏆 وقت التحدي</span>
+     <h1>اللعبة اللي تحبها<br><span>تنتظرك هنا</span></h1>
+     <p>رياضة، أكشن، مغامرات، سيارات وأكثر. تصفح مكتبة الألعاب واختار لعبتك.</p>
+     <div class="hero-actions"><a class="primary-btn" href="#games">شوف الألعاب الآن</a></div>
+    </div>
+   </div>
+   <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=1500&q=85')">
+    <div class="slide-content">
+     <span class="tag">🎯 وجهتك لعالم الألعاب</span>
+     <h1>متعة اللعب<br><span>تبدأ من هنا</span></h1>
+     <p>مؤسسة حيدر وتوت للألعاب الإلكترونية. أهلاً بيكم بعالمنا!</p>
+     <div class="hero-actions"><a class="primary-btn" href="#contact">اطلب عبر واتساب</a></div>
+    </div>
+   </div>
+  </div>
+  <div class="floating-sticker">⭐ عالمك عالم الألعاب</div>
+  <button class="slider-arrow prev" id="prev" aria-label="السابق">›</button>
+  <button class="slider-arrow next" id="next" aria-label="التالي">‹</button>
+  <div class="dots" id="dots"></div>
+ </div>
+</section>
+
+<section class="section" id="platforms">
+ <div class="section-head"><div><div class="eyebrow">PLAY YOUR WAY</div><h2>اختار جهازك 🎮</h2><p>مكتبة ألعاب لأجيال البلايستيشن المختلفة</p></div></div>
+ <div class="platforms">
+  <button class="platform" data-console="PS1"><b>PS1</b><span>PlayStation 1</span></button>
+  <button class="platform" data-console="PS2"><b>PS2</b><span>PlayStation 2</span></button>
+  <button class="platform" data-console="PS3"><b>PS3</b><span>PlayStation 3</span></button>
+  <button class="platform" data-console="PS4"><b>PS4</b><span>PlayStation 4</span></button>
+  <button class="platform" data-console="PS5"><b>PS5</b><span>PlayStation 5</span></button>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <div class="section-head">
+  <div><div class="eyebrow">OUR GAME COLLECTION</div><h2>مكتبة الألعاب <span style="color:var(--cyan)">🔥</span></h2><p>دور على لعبتك المفضلة واكتشف المزيد</p></div>
+ </div>
+ <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="ابحث عن اسم اللعبة..."></div>
+ <div class="filters" id="filters">
+  <button class="filter active" data-category="الكل">جميع الألعاب</button>
+  <button class="filter" data-category="مغامرات">مغامرات</button>
+  <button class="filter" data-category="رياضة">رياضة</button>
+  <button class="filter" data-category="أكشن">أكشن</button>
+  <button class="filter" data-category="سيارات">سيارات</button>
+  <button class="filter" data-category="أطفال">أطفال وعائلية</button>
+ </div>
+ <div class="games-grid" id="gamesGrid"></div>
+ <div class="empty" id="empty">ما لكينا لعبة بهذا الاسم 😔</div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="eyebrow">WHY HAIDER & WATOOT</div><h2>ليش تختارنا؟ ✨</h2></div></div>
+ <div class="features">
+  <div class="feature"><div class="emoji">🎮</div><h3>تنوع الألعاب</h3><p>مجموعة ألعاب من أجيال البلايستيشن المختلفة.</p></div>
+  <div class="feature"><div class="emoji">⚡</div><h3>تواصل سريع</h3><p>راسلنا مباشرة عبر واتساب للاستفسار عن الألعاب.</p></div>
+  <div class="feature"><div class="emoji">🏆</div><h3>عالم من المتعة</h3><p>مغامرات ورياضة وأكشن وسيارات وأكثر.</p></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <div class="eyebrow">LET'S PLAY TOGETHER</div>
+ <h2>جاهز تختار لعبتك؟ 🎮</h2>
+ <p>راسل مؤسسة حيدر وتوت للألعاب الإلكترونية عبر واتساب</p>
+ <div class="contact-actions">
+  <a class="whatsapp" href="https://wa.me/9647806550880" target="_blank">واتساب الطلبات 07806550880</a>
+  <a class="whatsapp" href="https://wa.me/9647809558707" target="_blank">الرقم الاحتياطي 07809558707</a>
+ </div>
+</section>
+</main>
+<footer>© 2026 HAIDER & WATOOT — مؤسسة حيدر وتوت للألعاب الإلكترونية</footer>
+
+<script>
+const games = [
+ {name:"Crash Bandicoot",console:"PS1",cat:"مغامرات",desc:"مغامرات كلاسيكية ممتعة"},
+ {name:"Tekken 3",console:"PS1",cat:"أكشن",desc:"قتال وتحديات"},
+ {name:"Winning Eleven",console:"PS1",cat:"رياضة",desc:"كرة قدم كلاسيكية"},
+ {name:"GTA San Andreas",console:"PS2",cat:"أكشن",desc:"عالم مفتوح ومغامرات"},
+ {name:"God of War 2",console:"PS2",cat:"أكشن",desc:"أساطير ومعارك"},
+ {name:"PES 2013",console:"PS2",cat:"رياضة",desc:"كرة قدم ومنافسات"},
+ {name:"GTA V",console:"PS3",cat:"أكشن",desc:"عالم مفتوح ومهمات"},
+ {name:"The Last of Us",console:"PS3",cat:"مغامرات",desc:"قصة ومغامرة مميزة"},
+ {name:"FIFA 19",console:"PS3",cat:"رياضة",desc:"كرة قدم"},
+ {name:"God of War",console:"PS4",cat:"أكشن",desc:"مغامرة أسطورية"},
+ {name:"Spider-Man",console:"PS4",cat:"مغامرات",desc:"مغامرات البطل الخارق"},
+ {name:"Minecraft",console:"PS4",cat:"أطفال",desc:"إبداع وبناء واستكشاف"},
+ {name:"Mortal Kombat",console:"PS4",cat:"أكشن",desc:"مواجهات قتالية"},
+ {name:"Gran Turismo",console:"PS4",cat:"سيارات",desc:"سباقات سيارات"},
+ {name:"GTA VI",console:"PS5",cat:"أكشن",desc:"العنوان المنتظر — تحقق من التوفر"},
+ {name:"EA SPORTS FC 27",console:"PS5",cat:"رياضة",desc:"كرة قدم — تحقق من التوفر"},
+ {name:"Call of Duty: Black Ops 7",console:"PS5",cat:"أكشن",desc:"تصويب ومغامرات"},
+ {name:"لعبة سيارات جديدة",console:"PS5",cat:"سيارات",desc:"سباقات وتحديات"},
+ {name:"Astro Bot",console:"PS5",cat:"أطفال",desc:"مغامرة عائلية ممتعة"},
+ {name:"Gran Turismo 7",console:"PS5",cat:"سيارات",desc:"تجربة سباقات"}
+];
+
+const artImages=[
+ "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80",
+ "https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80",
+ "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80",
+ "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=80",
+ "https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=700&q=80"
+];
+
+let selectedCategory="الكل";
+let selectedConsole="الكل";
+
+function renderGames(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=games.filter(g=>
+  (selectedCategory==="الكل"||g.cat===selectedCategory)&&
+  (selectedConsole==="الكل"||g.console===selectedConsole)&&
+  (g.name.toLowerCase().includes(q)||g.console.toLowerCase().includes(q)||g.cat.includes(q))
+ );
+ const grid=document.getElementById("gamesGrid");
+ grid.innerHTML=list.map((g,i)=>{
+  const message=encodeURIComponent("السلام عليكم، أريد الاستفسار عن لعبة "+g.name+" لجهاز "+g.console);
+  const image=artImages[games.indexOf(g)%artImages.length];
+  return `<article class="game-card">
+   <div class="game-art" style="background-image:linear-gradient(0deg,#08101e66,#08101e22),url('${image}')">
+    <span class="game-label">${g.console}</span><strong>${g.name}</strong>
+   </div>
+   <div class="game-info">
+    <h3>${g.name}</h3><p>${g.desc}</p>
+    <div class="game-bottom">
+     <span class="console-label">${g.cat}</span>
+     <a class="order-btn" href="https://wa.me/9647806550880?text=${message}" target="_blank">اسأل عنها ↗</a>
+    </div>
+   </div>
+  </article>`;
+ }).join("");
+ document.getElementById("empty").style.display=list.length?"none":"block";
+}
+
+document.getElementById("search").addEventListener("input",renderGames);
+document.querySelectorAll(".filter").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");selectedCategory=btn.dataset.category;renderGames();
+ });
+});
+document.querySelectorAll(".platform").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  const value=btn.dataset.console;
+  selectedConsole=selectedConsole===value?"الكل":value;
+  document.querySelectorAll(".platform").forEach(b=>b.classList.toggle("selected",b.dataset.console===selectedConsole));
+  document.getElementById("games").scrollIntoView({behavior:"smooth"});
+  renderGames();
+ });
+});
+renderGames();
+
+/* السلايدر */
+const slides=[...document.querySelectorAll(".slide")];
+const dotsBox=document.getElementById("dots");
+let current=0,timer;
+slides.forEach((s,i)=>{
+ const dot=document.createElement("button");
+ dot.className="dot"+(i===0?" active":"");
+ dot.setAttribute("aria-label","الشريحة "+(i+1));
+ dot.addEventListener("click",()=>showSlide(i));
+ dotsBox.appendChild(dot);
+});
+const dots=[...dotsBox.children];
+function showSlide(n){
+ current=(n+slides.length)%slides.length;
+ slides.forEach((s,i)=>s.classList.toggle("active",i===current));
+ dots.forEach((d,i)=>d.classList.toggle("active",i===current));
+ restartTimer();
+}
+function restartTimer(){
+ clearInterval(timer);
+ timer=setInterval(()=>showSlide(current+1),3500);
+}
+document.getElementById("prev").addEventListener("click",()=>showSlide(current-1));
+document.getElementById("next").addEventListener("click",()=>showSlide(current+1));
+restartTimer();
+let touchStart=0;
+document.querySelector(".hero-box").addEventListener("touchstart",e=>{touchStart=e.changedTouches[0].screenX},{passive:true});
+document.querySelector(".hero-box").addEventListener("touchend",e=>{
+ const diff=e.changedTouches[0].screenX-touchStart;
+ if(Math.abs(diff)>45)showSlide(current+(diff>0?1:-1));
+},{passive:true});
+</script>
+</body>
+</html>
