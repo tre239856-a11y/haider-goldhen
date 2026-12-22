@@ -389,7 +389,14 @@ function renderGames(){
  const grid=document.getElementById("gamesGrid");
  grid.innerHTML=list.map((g,i)=>{
   const message=encodeURIComponent("السلام عليكم، أريد الاستفسار عن لعبة "+g.name+" لجهاز "+g.console);
-  const image=artImages[games.indexOf(g)%artImages.length];
+  const localImages={
+ "God of War":"god-of-war.jpg",
+ "Spider-Man":"spider-man.jpg",
+ "Mortal Kombat":"mortal-kombat.jpg",
+ "Minecraft":"minecraft.jpg",
+ "Gran Turismo":"gran-turismo.jpg"
+};
+const image=localImages[g.name] || artImages[games.indexOf(g)%artImages.length];
   return `<article class="game-card">
    <div class="game-art" style="background-image:linear-gradient(0deg,#08101e66,#08101e22),url('${image}')">
     <span class="game-label">${g.console}</span><strong>${g.name}</strong>
