@@ -421,23 +421,24 @@ document.querySelectorAll(".platform").forEach(btn=>{
  });
 });
 renderGames();
+/* سلايدر الألعاب الأربعة */
+const gameSlides = document.getElementById("gameSlides");
+let gameIndex = 0;
+let gameTimer;
 
-/* السلايدر */
-const slides=[...document.querySelectorAll(".slide")];
-const dotsBox=document.getElementById("dots");
-let current=0,timer;
-slides.forEach((s,i)=>{
- const dot=document.createElement("button");
- dot.className="dot"+(i===0?" active":"");
- dot.setAttribute("aria-label","الشريحة "+(i+1));
- dot.addEventListener("click",()=>showSlide(i));
- dotsBox.appendChild(dot);
-});
-const dots=[...dotsBox.children];
-function showSlide(n){
- current=(n+slides.length)%slides.length;
- slides.forEach((s,i)=>s.classList.toggle("active",i===current));
- dots.forEach((d,i)=>d.classList.toggle("active",i===current));
+function moveGame(direction) {
+  const items = gameSlides.querySelectorAll(".game-item");
+  gameIndex = (gameIndex + direction + items.length) % items.length;
+  gameSlides.style.transform = `translateX(-${gameIndex * 100}%)`;
+}
+
+function startGameSlider() {
+  clearInterval(gameTimer);
+  gameTimer = setInterval(() => moveGame(1), 3500);
+}
+
+startGameSlider();
+
  restartTimer();
 }
 function restartTimer(){
