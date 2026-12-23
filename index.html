@@ -439,7 +439,24 @@ document.querySelectorAll(".platform").forEach(btn=>{
 renderGames();
 
 /* السلايدر */
-const slides=[...document.querySelectorAll(".slide")];
+let image;
+
+if (g.name === "GTA VI") {
+  image = "images/gta6.jpg";
+}
+else if (g.name === "Call of Duty: Black Ops 7") {
+  image = "images/cod7.jpg";
+}
+else if (g.name === "EA SPORTS FC 27") {
+  image = "images/fc27.jpg";
+}
+else if (g.name === "لعبة سيارات جديدة") {
+  image = "images/cars.jpg";
+}
+else {
+  image = artImages[games.indexOf(g) % artImages.length];
+}
+  const slides=[...document.querySelectorAll(".slide")];
 const dotsBox=document.getElementById("dots");
 let current=0,timer;
 slides.forEach((s,i)=>{
