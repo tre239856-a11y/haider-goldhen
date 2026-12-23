@@ -426,28 +426,16 @@ const gameSlides = document.getElementById("gameSlides");
 let gameIndex = 0;
 let gameTimer;
 
-function moveGame(direction) {
-  const items = gameSlides.querySelectorAll(".game-item");
-  gameIndex = (gameIndex + direction + items.length) % items.length;
-  gameSlides.style.transform = `translateX(-${gameIndex * 100}%)`;
-}
+if (gameSlides) {
+  const items = [...gameSlides.querySelectorAll(".game-item")];
 
-function startGameSlider() {
-  clearInterval(gameTimer);
+  function moveGame(direction) {
+    gameIndex = (gameIndex + direction + items.length) % items.length;
+    gameSlides.style.transform = `translateX(-${gameIndex * 100}%)`;
+  }
+
   gameTimer = setInterval(() => moveGame(1), 3500);
 }
-
-startGameSlider();
-
- restartTimer();
-}
-function restartTimer(){
- clearInterval(timer);
- timer=setInterval(()=>showSlide(current+1),3500);
-}
-document.getElementById("prev").addEventListener("click",()=>showSlide(current-1));
-document.getElementById("next").addEventListener("click",()=>showSlide(current+1));
-restartTimer();
 let touchStart=0;
 document.querySelector(".hero-box").addEventListener("touchstart",e=>{touchStart=e.changedTouches[0].screenX},{passive:true});
 document.querySelector(".hero-box").addEventListener("touchend",e=>{
