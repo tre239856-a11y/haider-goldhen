@@ -231,7 +231,99 @@ footer{
 }
 </style>
 </head>
-<body>
+
+<style>
+.game-slider {
+  width: 100%;
+  max-width: 900px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #080c18;
+  border: 2px solid #ff8a00;
+}
+.game-slides {
+  display: flex;
+  transition: transform .6s ease;
+}
+.game-slides img {
+  min-width: 100%;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  background: #080c18;
+}
+.game-arrow {
+  position: absolute;
+  top: 45%;
+  border: 0;
+  background: #ff8a00;
+  color: white;
+  font-size: 25px;
+  padding: 8px 13px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.game-prev { right: 10px; }
+.game-next { left: 10px; }
+.game-dots {
+  text-align: center;
+  padding: 12px;
+}
+.game-dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #777;
+}
+.game-dots .active { background: #ff8a00; }
+</style>
+
+<div class="game-slider">
+  <div class="game-slides" id="gameSlides">
+    <img src="https://m.media-amazon.com/images/M/MV5BOWIzN2FhZDYtZGRhMS00ZGZjLTk0NDctZDM4NmJhZjg0NDc3XkEyXkFqcGc%40._V1_.jpg" alt="GTA VI">
+    <img src="https://static.allthings.how/content/images/2025/09/image-2341.png" alt="Call of Duty Black Ops 7">
+    <img src="https://i.ebayimg.com/thumbs/images/g/Y6cAAeSw2G9qmviA/s-l500.jpg" alt="FC 27">
+    <img src="https://shoplineimg.com/6139958c845d2e00405a3a84/6814392d014706000fc6dacb/800x.jpg" alt="Need for Speed Unbound">
+  </div>
+
+  <button class="game-arrow game-prev" onclick="moveGame(1)">❯</button>
+  <button class="game-arrow game-next" onclick="moveGame(-1)">❮</button>
+  <div class="game-dots" id="gameDots"></div>
+</div>
+
+<script>
+let gameIndex = 0;
+const gameSlides = document.getElementById("gameSlides");
+const gameImages = gameSlides.querySelectorAll("img");
+const gameDots = document.getElementById("gameDots");
+
+gameImages.forEach((img, i) => {
+  const dot = document.createElement("span");
+  if (i === 0) dot.classList.add("active");
+  gameDots.appendChild(dot);
+});
+
+function showGame() {
+  gameSlides.style.transform =
+    `translateX(${gameIndex * 100}%)`;
+  gameDots.querySelectorAll("span").forEach((dot, i) => {
+    dot.classList.toggle("active", i === gameIndex);
+  });
+}
+
+function moveGame(direction) {
+  gameIndex = (gameIndex + direction + gameImages.length)
+    % gameImages.length;
+  showGame();
+}
+
+setInterval(() => moveGame(-1), 3500);
+</script>
+ <body>
 <div class="topline"></div>
 <header>
  <nav class="nav">
