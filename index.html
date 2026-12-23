@@ -1,350 +1,55 @@
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080c18">
-<title>HAIDER & WATOOT | للألعاب الإلكترونية</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
-:root{
-  --bg:#080c18;--panel:#111a2b;--cyan:#00e5ff;
-  --orange:#ff8a00;--white:#f5f8ff;--muted:#9aa9c0;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:'Cairo',sans-serif;overflow-x:hidden
-}
-a{text-decoration:none;color:inherit}
-button,input{font-family:inherit}
-button{cursor:pointer}
-.topline{height:4px;background:linear-gradient(90deg,var(--orange),var(--cyan),#a855f7)}
-header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(8,12,24,.94);backdrop-filter:blur(16px);
-  border-bottom:1px solid #1c2c40
-}
-.nav{
-  max-width:1200px;margin:auto;padding:14px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px
-}
-.logo{display:flex;align-items:center;gap:10px}
-.logo-mark{
-  width:48px;height:48px;border-radius:15px;
-  display:grid;place-items:center;font-size:22px;font-weight:900;
-  color:#07111d;background:linear-gradient(135deg,var(--cyan),#fff);
-  box-shadow:0 0 22px #00e5ff55
-}
-.logo strong{display:block;font-size:17px;letter-spacing:1px}
-.logo small{display:block;color:var(--muted);font-size:10px}
-.nav-links{display:flex;gap:22px;color:#c4d1e2;font-size:13px}
-.nav-links a:hover{color:var(--cyan)}
-.nav-btn{
-  background:linear-gradient(100deg,var(--orange),#ffc04d);
-  color:#16100a;padding:10px 17px;border-radius:12px;font-weight:900;
-  font-size:12px
-}
-.hero{
-  max-width:1200px;margin:25px auto 0;padding:0 20px
-}
-.hero-box{
-  min-height:450px;position:relative;overflow:hidden;border-radius:27px;
-  border:1px solid #24384d;background:#111a2b
-}
-.slides{position:absolute;inset:0}
-.slide{
-  position:absolute;inset:0;opacity:0;visibility:hidden;
-  transition:opacity .65s ease;
-  background-size:cover;background-position:center;
-}
-.slide.active{opacity:1;visibility:visible}
-.slide:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(5,10,20,.12),rgba(5,10,20,.94) 75%),
-  linear-gradient(0deg,rgba(5,10,20,.8),transparent 60%)
-}
-.slide-content{
-  position:relative;z-index:2;max-width:650px;
-  padding:75px 55px 70px
-}
-.tag{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:7px 13px;border-radius:30px;
-  color:var(--cyan);border:1px solid #00e5ff66;
-  background:#00e5ff12;font-size:12px;font-weight:800
-}
-.slide h1{font-size:clamp(32px,5vw,57px);line-height:1.35;margin:18px 0 12px}
-.slide h1 span{color:var(--cyan);text-shadow:0 0 25px #00e5ff55}
-.slide p{color:#c4d0df;line-height:2;font-size:15px;max-width:500px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.primary-btn,.secondary-btn{
-  padding:12px 20px;border-radius:12px;font-weight:900;font-size:13px;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px
-}
-.primary-btn{background:linear-gradient(100deg,var(--cyan),#7af4ff);color:#06131c}
-.secondary-btn{border:1px solid #64748b;color:white;background:#101a2b}
-.slider-arrow{
-  position:absolute;z-index:5;top:50%;transform:translateY(-50%);
-  width:43px;height:43px;border-radius:50%;border:1px solid #ffffff55;
-  background:#07111dcc;color:white;font-size:24px
-}
-.slider-arrow:hover{background:var(--cyan);color:#06131c}
-.prev{right:16px}.next{left:16px}
-.dots{position:absolute;z-index:5;bottom:20px;right:50%;
-transform:translateX(50%);display:flex;gap:8px}
-.dot{width:9px;height:9px;border-radius:20px;background:#ffffff66;border:0}
-.dot.active{width:27px;background:var(--cyan)}
-.floating-sticker{
-  position:absolute;z-index:4;left:35px;top:30px;
-  background:linear-gradient(135deg,var(--orange),#ffd16b);
-  color:#1b1308;padding:12px 16px;border-radius:15px;
-  transform:rotate(-7deg);font-size:12px;font-weight:900;
-  box-shadow:0 10px 30px #0008
-}
-.section{max-width:1200px;margin:65px auto 0;padding:0 20px}
-.section-head{
-  display:flex;justify-content:space-between;align-items:end;
-  gap:15px;margin-bottom:22px
-}
-.eyebrow{color:var(--orange);font-size:11px;font-weight:900;letter-spacing:2px}
-.section h2{font-size:27px;margin:4px 0}
-.section-head p{color:var(--muted);font-size:12px;margin:0}
-.platforms{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:12px
-}
-.platform{
-  background:linear-gradient(145deg,#17243a,#0d1423);
-  border:1px solid #263c53;border-radius:17px;padding:18px 10px;
-  text-align:center;color:white;transition:.25s
-}
-.platform b{display:block;font-size:23px;color:var(--cyan)}
-.platform span{font-size:11px;color:#aabbd0}
-.platform:hover,.platform.selected{
-  border-color:var(--cyan);transform:translateY(-4px);
-  box-shadow:0 8px 25px #00e5ff18
-}
-.filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
-.filter{
-  background:#121d2e;color:#bdc9d9;border:1px solid #293b50;
-  padding:9px 16px;border-radius:30px;font-size:12px
-}
-.filter.active,.filter:hover{
-  background:var(--cyan);color:#06131c;border-color:var(--cyan);font-weight:900
-}
-.search-wrap{margin:18px 0 22px;position:relative}
-.search-wrap input{
-  width:100%;background:#111a2b;border:1px solid #293b50;
-  padding:15px 48px 15px 15px;border-radius:14px;color:white;
-  outline:none;font-size:13px
-}
-.search-wrap input:focus{border-color:var(--cyan)}
-.search-icon{position:absolute;right:17px;top:12px;font-size:19px}
-.games-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px
-}
-.game-card{
-  background:linear-gradient(155deg,#172338,#0e1524);
-  border:1px solid #24374e;border-radius:18px;overflow:hidden;
-  transition:.25s;position:relative
-}
-.game-card:hover{transform:translateY(-6px);border-color:#00dff0;box-shadow:0 15px 35px #0006}
-.game-art{
-  height:165px;position:relative;background-size:cover;background-position:center;
-  display:flex;align-items:end;padding:14px;isolation:isolate
-}
-.game-art:after{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(0deg,#08101e,transparent 90%)
-}
-.game-art strong{font-size:19px;text-shadow:0 2px 10px #000}
-.game-label{
-  position:absolute;top:11px;right:11px;background:var(--orange);
-  color:#201306;font-size:10px;font-weight:900;padding:5px 9px;border-radius:20px
-}
-.game-info{padding:14px}
-.game-info h3{font-size:15px;margin:0 0 7px}
-.game-info p{color:var(--muted);font-size:11px;margin:0 0 13px}
-.game-bottom{display:flex;align-items:center;justify-content:space-between;gap:7px}
-.console-label{font-size:10px;color:var(--cyan);font-weight:800}
-.order-btn{
-  background:#00e5ff;color:#06131c;border:0;border-radius:9px;
-  padding:8px 11px;font-size:10px;font-weight:900
-}
-.order-btn:hover{background:white}
-.empty{display:none;text-align:center;color:var(--muted);padding:35px}
-.features{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:15px
-}
-.feature{
-  background:#111a2b;border:1px solid #25384d;border-radius:17px;
-  padding:22px
-}
-.feature .emoji{font-size:27px}
-.feature h3{font-size:15px;margin:10px 0 5px}
-.feature p{color:var(--muted);font-size:12px;line-height:1.8;margin:0}
-.contact{
-  margin-top:65px;padding:45px 20px;text-align:center;
-  background:radial-gradient(ellipse at top,#123248,#0b1322 65%);
-  border-top:1px solid #234258
-}
-.contact h2{font-size:28px;margin:8px}
-.contact p{color:#b3c2d4;font-size:13px}
-.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-.whatsapp{
-  display:inline-block;background:#20c96b;color:#052313;
-  padding:12px 20px;border-radius:12px;font-weight:900;font-size:13px
-}
-footer{
-  text-align:center;padding:20px;color:#71839a;font-size:11px;
-  border-top:1px solid #1c2b3e
-}
-@media(max-width:850px){
- .games-grid{grid-template-columns:repeat(3,1fr)}
- .slide-content{padding:65px 45px}
- .nav-links{display:none}
-}
-@media(max-width:600px){
- .nav{padding:10px 13px}.logo strong{font-size:14px}
- .logo-mark{width:40px;height:40px}
- .nav-btn{padding:9px 11px;font-size:10px}
- .hero{padding:0 12px;margin-top:14px}
- .hero-box{min-height:440px}
- .slide-content{padding:75px 28px 65px}
- .slide h1{font-size:34px}
- .slide p{font-size:13px}
- .floating-sticker{left:17px;top:17px}
- .platforms{grid-template-columns:repeat(3,1fr)}
- .section{padding:0 13px;margin-top:48px}
- .section h2{font-size:22px}
- .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .game-art{height:130px;padding:10px}
- .game-art strong{font-size:15px}
- .game-info{padding:11px}
- .game-info h3{font-size:13px}
- .game-info p{font-size:10px}
- .order-btn{padding:7px 8px;font-size:9px}
- .features{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-<div class="topline"></div>
-<header>
- <nav class="nav">
-  <a class="logo" href="#">
-   <div class="logo-mark">HW</div>
-   <div><strong>HAIDER & WATOOT</strong><small>مؤسسة حيدر وتوت للألعاب الإلكترونية</small></div>
-  </a>
-  <div class="nav-links">
-   <a href="#home">الرئيسية</a>
-   <a href="#platforms">الأجهزة</a>
-   <a href="#games">الألعاب</a>
-   <a href="#contact">اتصل بنا</a>
-  </div>
-  <a class="nav-btn" href="#games">اكتشف الألعاب ←</a>
- </nav>
-</header>
-
-<main>
-<section class="hero" id="home">
- <div class="hero-box">
+HW
+HAIDER & WATOOTمؤسسة حيدر وتوت للألعاب الإلكترونية
+الرئيسيةالأجهزةالألعاباتصل بنا
+اكتشف الألعاب ←
   <
-<div class="slides" id="slides">
-  <div class="slide active" style="background-image:url('https://ares.shiftdelete.net/2026/02/GTA-6-Turkiye-1.webp')">
-    <div class="slide-content">
-      <span class="tag">🔥 GTA 6</span>
-      <h1>عالم <span>GTA 6</span></h1>
-      <p>عِش مغامرة الجيل الجديد مع GTA 6.</p>
-      <div class="hero-actions"><a class="primary-btn" href="#games">🎮 تصفح الألعاب</a><a class="secondary-btn" href="#contact">تواصل ويانا</a></div>
-    </div>
-  </div>
-  <div class="slide" style="background-image:url('https://www.fifplay.com/img/public/fc-27-cover-standard-edition.jpg')">
-    <div class="slide-content">
-      <span class="tag">⚽ EA SPORTS FC 27</span>
-      <h1>عِش أجواء <span>كرة القدم</span></h1>
-      <p>مباريات وتحديات كروية ممتعة.</p>
-      <div class="hero-actions"><a class="primary-btn" href="#games">شوف الألعاب</a></div>
-    </div>
-  </div>
-  <div class="slide" style="background-image:url('https://xboxwire.thesourcemediaassets.com/sites/2/2025/11/COD_BlackOps7_Titled_Hero-EN-1920x1080-1-f92282ce73aed5083cf3-1900x1080.jpg')">
-    <div class="slide-content">
-      <span class="tag">💥 CALL OF DUTY</span>
-      <h1>BLACK OPS <span>7</span></h1>
-      <p>أكشن ومعارك مليئة بالإثارة.</p>
-      <div class="hero-actions"><a class="primary-btn" href="#games">اكتشف اللعبة</a></div>
-    </div>
-  </div>
-  <div class="slide" style="background-image:url('https://media.motorbox.com/image/gran-turismo-7-uno-screenshot-della-versione-ps5-del-gioco/7/4/9/749883/749883-16x9-lg.jpg')">
-    <div class="slide-content">
-      <span class="tag">🏎️ GRAN TURISMO 7</span>
-      <h1>عالم <span>السرعة</span></h1>
-      <p>سباقات سيارات وتجربة قيادة مذهلة.</p>
-      <div class="hero-actions"><a class="primary-btn" href="#games">تصفح الألعاب</a></div>
-    </div>
-  </div>
-</div>
 
-  <div class="floating-sticker">⭐ عالمك عالم الألعاب</div>
-  <button class="slider-arrow prev" id="prev" aria-label="السابق">›</button>
-  <button class="slider-arrow next" id="next" aria-label="التالي">‹</button>
-  <div class="dots" id="dots"></div>
- </div>
-</section>
-
-<section class="section" id="platforms">
- <div class="section-head"><div><div class="eyebrow">PLAY YOUR WAY</div><h2>اختار جهازك 🎮</h2><p>مكتبة ألعاب لأجيال البلايستيشن المختلفة</p></div></div>
- <div class="platforms">
-  <button class="platform" data-console="PS1"><b>PS1</b><span>PlayStation 1</span></button>
-  <button class="platform" data-console="PS2"><b>PS2</b><span>PlayStation 2</span></button>
-  <button class="platform" data-console="PS3"><b>PS3</b><span>PlayStation 3</span></button>
-  <button class="platform" data-console="PS4"><b>PS4</b><span>PlayStation 4</span></button>
-  <button class="platform" data-console="PS5"><b>PS5</b><span>PlayStation 5</span></button>
- </div>
-</section>
-
-<section class="section" id="games">
- <div class="section-head">
-  <div><div class="eyebrow">OUR GAME COLLECTION</div><h2>مكتبة الألعاب <span style="color:var(--cyan)">🔥</span></h2><p>دور على لعبتك المفضلة واكتشف المزيد</p></div>
- </div>
- <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="ابحث عن اسم اللعبة..."></div>
- <div class="filters" id="filters">
-  <button class="filter active" data-category="الكل">جميع الألعاب</button>
-  <button class="filter" data-category="مغامرات">مغامرات</button>
-  <button class="filter" data-category="رياضة">رياضة</button>
-  <button class="filter" data-category="أكشن">أكشن</button>
-  <button class="filter" data-category="سيارات">سيارات</button>
-  <button class="filter" data-category="أطفال">أطفال وعائلية</button>
- </div>
- <div class="games-grid" id="gamesGrid"></div>
- <div class="empty" id="empty">ما لكينا لعبة بهذا الاسم 😔</div>
-</section>
-
-<section class="section">
- <div class="section-head"><div><div class="eyebrow">WHY HAIDER & WATOOT</div><h2>ليش تختارنا؟ ✨</h2></div></div>
- <div class="features">
-  <div class="feature"><div class="emoji">🎮</div><h3>تنوع الألعاب</h3><p>مجموعة ألعاب من أجيال البلايستيشن المختلفة.</p></div>
-  <div class="feature"><div class="emoji">⚡</div><h3>تواصل سريع</h3><p>راسلنا مباشرة عبر واتساب للاستفسار عن الألعاب.</p></div>
-  <div class="feature"><div class="emoji">🏆</div><h3>عالم من المتعة</h3><p>مغامرات ورياضة وأكشن وسيارات وأكثر.</p></div>
- </div>
-</section>
-
-<section class="contact" id="contact">
- <div class="eyebrow">LET'S PLAY TOGETHER</div>
- <h2>جاهز تختار لعبتك؟ 🎮</h2>
- <p>راسل مؤسسة حيدر وتوت للألعاب الإلكترونية عبر واتساب</p>
- <div class="contact-actions">
-  <a class="whatsapp" href="https://wa.me/9647806550880" target="_blank">واتساب الطلبات 07806550880</a>
-  <a class="whatsapp" href="https://wa.me/9647809558707" target="_blank">الرقم الاحتياطي 07809558707</a>
- </div>
-</section>
-</main>
-<footer>© 2026 HAIDER & WATOOT — مؤسسة حيدر وتوت للألعاب الإلكترونية</footer>
-
-<script>
+🔥 GTA 6
+عالم GTA 6
+عِش مغامرة الجيل الجديد مع GTA 6.
+🎮 تصفح الألعابتواصل ويانا
+⚽ EA SPORTS FC 27
+عِش أجواء كرة القدم
+مباريات وتحديات كروية ممتعة.
+شوف الألعاب
+💥 CALL OF DUTY
+BLACK OPS 7
+أكشن ومعارك مليئة بالإثارة.
+اكتشف اللعبة
+🏎️ GRAN TURISMO 7
+عالم السرعة
+سباقات سيارات وتجربة قيادة مذهلة.
+تصفح الألعاب
+⭐ عالمك عالم الألعاب
+›‹
+PLAY YOUR WAY
+اختار جهازك 🎮
+مكتبة ألعاب لأجيال البلايستيشن المختلفة
+PS1PlayStation 1PS2PlayStation 2PS3PlayStation 3PS4PlayStation 4PS5PlayStation 5
+OUR GAME COLLECTION
+مكتبة الألعاب 🔥
+دور على لعبتك المفضلة واكتشف المزيد
+⌕
+جميع الألعابمغامراترياضةأكشنسياراتأطفال وعائلية
+ما لكينا لعبة بهذا الاسم 😔
+WHY HAIDER & WATOOT
+ليش تختارنا؟ ✨
+🎮
+تنوع الألعاب
+مجموعة ألعاب من أجيال البلايستيشن المختلفة.
+⚡
+تواصل سريع
+راسلنا مباشرة عبر واتساب للاستفسار عن الألعاب.
+🏆
+عالم من المتعة
+مغامرات ورياضة وأكشن وسيارات وأكثر.
+LET'S PLAY TOGETHER
+جاهز تختار لعبتك؟ 🎮
+راسل مؤسسة حيدر وتوت للألعاب الإلكترونية عبر واتساب
+واتساب الطلبات 07806550880الرقم الاحتياطي 07809558707
+© 2026 HAIDER & WATOOT — مؤسسة حيدر وتوت للألعاب الإلكترونية
 const games = [
  {name:"Crash Bandicoot",console:"PS1",cat:"مغامرات",desc:"مغامرات كلاسيكية ممتعة"},
  {name:"Tekken 3",console:"PS1",cat:"أكشن",desc:"قتال وتحديات"},
@@ -365,159 +70,9 @@ const games = [
  {name:"Call of Duty: Black Ops 7",console:"PS5",cat:"أكشن",desc:"تصويب ومغامرات"},
  {name:"لعبة سيارات جديدة",console:"PS5",cat:"سيارات",desc:"سباقات وتحديات"},
  {name:"Astro Bot",console:"PS5",cat:"أطفال",desc:"مغامرة عائلية ممتعة"},
- {name:"Gran Turismo 7",console:"PS5",cat:"سيارات",desc:"تجربة سباقات"}, 
- {name:"The Last of Us Remastered",console:"PS4",cat:"مغامرات",desc:"قصة ومغامرة مؤثرة"},
- {name:"Uncharted 4",console:"PS4",cat:"مغامرات",desc:"مغامرات واستكشاف"},
- {name:"Ghost of Tsushima",console:"PS4",cat:"أكشن",desc:"محارب الساموراي"},
- {name:"Red Dead Redemption 2",console:"PS4",cat:"أكشن",desc:"عالم مفتوح وغرب أمريكي"},
- {name:"Horizon Zero Dawn",console:"PS4",cat:"مغامرات",desc:"عالم آلي واستكشاف"},
- {name:"Days Gone",console:"PS4",cat:"أكشن",desc:"البقاء في عالم الزومبي"},
- {name:"Uncharted: The Lost Legacy",console:"PS4",cat:"مغامرات",desc:"رحلة ومغامرات"},
- {name:"Detroit: Become Human",console:"PS4",cat:"مغامرات",desc:"قصة وقرارات"},
- {name:"Horizon Forbidden West",console:"PS4",cat:"مغامرات",desc:"استكشاف وعالم مفتوح"},
- {name:"Assassin's Creed Origins",console:"PS4",cat:"أكشن",desc:"مغامرات في مصر القديمة"},
- {name:"Far Cry 5",console:"PS4",cat:"أكشن",desc:"عالم مفتوح وتصويب"},
- {name:"Watch Dogs 2",console:"PS4",cat:"أكشن",desc:"تقنية ومغامرات"},
- {name:"Assassin's Creed Odyssey",console:"PS4",cat:"أكشن",desc:"مغامرات اليونان القديمة"},
- {name:"Mafia: Definitive Edition",console:"PS4",cat:"أكشن",desc:"قصة عصابات"},
- {name:"Batman: Arkham Knight",console:"PS4",cat:"أكشن",desc:"مغامرات باتمان"},
- {name:"The Witcher 3",console:"PS4",cat:"مغامرات",desc:"عالم خيالي ومهام"},
- {name:"Elden Ring",console:"PS4",cat:"أكشن",desc:"عالم خيالي ومعارك"},
- {name:"Sekiro: Shadows Die Twice",console:"PS4",cat:"أكشن",desc:"قتال الساموراي"},
- {name:"Resident Evil 2",console:"PS4",cat:"أكشن",desc:"رعب وبقاء"},
- {name:"Resident Evil Village",console:"PS4",cat:"أكشن",desc:"رعب ومغامرات"},
- {name:"Call of Duty: Modern Warfare",console:"PS4",cat:"أكشن",desc:"تصويب وحروب"},
- {name:"Call of Duty: Black Ops Cold War",console:"PS4",cat:"أكشن",desc:"تصويب ومهمات"},
- {name:"Battlefield 1",console:"PS4",cat:"أكشن",desc:"معارك حربية"},
- {name:"DOOM Eternal",console:"PS4",cat:"أكشن",desc:"قتال وتصويب"},
- {name:"Far Cry 6",console:"PS4",cat:"أكشن",desc:"عالم مفتوح ومقاومة"},
- {name:"Sniper Elite 4",console:"PS4",cat:"أكشن",desc:"قنص ومهمات حربية"},
- {name:"Dying Light",console:"PS4",cat:"أكشن",desc:"زومبي وبقاء"},
- {name:"The Evil Within 2",console:"PS4",cat:"أكشن",desc:"رعب وبقاء"},
- {name:"Mortal Kombat 11",console:"PS4",cat:"أكشن",desc:"قتال ومواجهات"},
- {name:"Tekken 7",console:"PS4",cat:"أكشن",desc:"قتال وتحديات"},
- {name:"Dragon Ball FighterZ",console:"PS4",cat:"أكشن",desc:"قتال شخصيات الأنمي"},
- {name:"Naruto Shippuden: Ultimate Ninja Storm 4",console:"PS4",cat:"أكشن",desc:"قتال ومغامرات"},
- {name:"Injustice 2",console:"PS4",cat:"أكشن",desc:"قتال الأبطال الخارقين"},
- {name:"Street Fighter V",console:"PS4",cat:"أكشن",desc:"قتال ومنافسات"},
- {name:"UFC 4",console:"PS4",cat:"رياضة",desc:"فنون قتالية مختلطة"},
- {name:"WWE 2K24",console:"PS4",cat:"رياضة",desc:"مصارعة وتحديات"},
- {name:"EA SPORTS FC 25",console:"PS4",cat:"رياضة",desc:"كرة قدم"},
- {name:"EA SPORTS FC 24",console:"PS4",cat:"رياضة",desc:"كرة قدم"},
- {name:"Gran Turismo Sport",console:"PS4",cat:"سيارات",desc:"سباقات واقعية"},
- {name:"Need for Speed Heat",console:"PS4",cat:"سيارات",desc:"سباقات ومطاردات"},
- {name:"F1 24",console:"PS4",cat:"سيارات",desc:"سباقات فورمولا 1"},
- {name:"Crash Team Racing Nitro-Fueled",console:"PS4",cat:"أطفال",desc:"سباقات ممتعة"},
- {name:"The Crew 2",console:"PS4",cat:"سيارات",desc:"سباقات متنوعة"},
- {name:"Wreckfest",console:"PS4",cat:"سيارات",desc:"سباقات وتحطيم"},
- {name:"Terraria",console:"PS4",cat:"أطفال",desc:"بناء واستكشاف"},
- {name:"Subnautica",console:"PS4",cat:"مغامرات",desc:"استكشاف أعماق البحار"},
- {name:"No Man's Sky",console:"PS4",cat:"مغامرات",desc:"استكشاف الفضاء"},
- {name:"Bloodborne",console:"PS4",cat:"أكشن",desc:"معارك وعالم مظلم"},
- {name:"Shadow of the Colossus",console:"PS4",cat:"مغامرات",desc:"مغامرة العمالقة"},
- {name:"Little Nightmares",console:"PS4",cat:"مغامرات",desc:"ألغاز ورعب"},
- {name:"Resident Evil 3",console:"PS4",cat:"أكشن",desc:"رعب وبقاء"},
- {name:"Resident Evil 4",console:"PS4",cat:"أكشن",desc:"رعب ومغامرات"},
- {name:"Resident Evil 7: Biohazard",console:"PS4",cat:"أكشن",desc:"رعب وبقاء"},
- {name:"The Last of Us Part II",console:"PS4",cat:"مغامرات",desc:"قصة ومغامرات"},
- {name:"Uncharted: The Nathan Drake Collection",console:"PS4",cat:"مغامرات",desc:"ثلاث مغامرات مشوقة"},
- {name:"Ratchet & Clank",console:"PS4",cat:"أطفال",desc:"مغامرة ومرح"},
- {name:"Sackboy: A Big Adventure",console:"PS4",cat:"أطفال",desc:"مغامرة عائلية"},
- {name:"Rayman Legends",console:"PS4",cat:"أطفال",desc:"مغامرات ومنصات"},
- {name:"LEGO Marvel Super Heroes",console:"PS4",cat:"أطفال",desc:"أبطال مارفل وليغو"},
- {name:"LEGO Batman 3",console:"PS4",cat:"أطفال",desc:"مغامرات باتمان"},
- {name:"LEGO Jurassic World",console:"PS4",cat:"أطفال",desc:"عالم الديناصورات"},
- {name:"Overcooked! 2",console:"PS4",cat:"أطفال",desc:"طبخ وتعاون"},
- {name:"Rocket League",console:"PS4",cat:"رياضة",desc:"كرة قدم بالسيارات"},
- {name:"NBA 2K25",console:"PS4",cat:"رياضة",desc:"كرة سلة"},
- {name:"PES 2021",console:"PS4",cat:"رياضة",desc:"كرة قدم"},
- {name:"Madden NFL 25",console:"PS4",cat:"رياضة",desc:"كرة قدم أمريكية"},
- {name:"Tony Hawk's Pro Skater 1 + 2",console:"PS4",cat:"رياضة",desc:"تزلج وحركات"},
- {name:"DiRT Rally 2.0",console:"PS4",cat:"سيارات",desc:"سباقات رالي"},
- {name:"Need for Speed Payback",console:"PS4",cat:"سيارات",desc:"سباقات ومطاردات"},
- {name:"Need for Speed Rivals",console:"PS4",cat:"سيارات",desc:"شرطة وسباقات"},
- {name:"Burnout Paradise Remastered",console:"PS4",cat:"سيارات",desc:"سباقات سريعة"},
- {name:"Hot Wheels Unleashed",console:"PS4",cat:"سيارات",desc:"سباقات سيارات ألعاب"},
- {name:"F1 23",console:"PS4",cat:"سيارات",desc:"سباقات فورمولا"},
- {name:"Trackmania Turbo",console:"PS4",cat:"سيارات",desc:"سباقات وتحديات"},
- {name:"The LEGO Movie Videogame",console:"PS4",cat:"أطفال",desc:"مغامرات ليغو"}
- {name:"Hogwarts Legacy",console:"PS4",cat:"مغامرات",desc:"عالم السحر وهاري بوتر"},
- {name:"Stray",console:"PS4",cat:"مغامرات",desc:"مغامرة القط الضائع"},
- {name:"Sifu",console:"PS4",cat:"أكشن",desc:"قتال وفنون قتالية"},
- {name:"Kena: Bridge of Spirits",console:"PS4",cat:"مغامرات",desc:"مغامرة وأرواح"},
- {name:"It Takes Two",console:"PS4",cat:"أطفال",desc:"مغامرة تعاونية"},
- {name:"Persona 5 Royal",console:"PS4",cat:"مغامرات",desc:"مغامرة وأدوار"},
- {name:"NieR: Automata",console:"PS4",cat:"أكشن",desc:"قتال وخيال علمي"},
- {name:"Monster Hunter: World",console:"PS4",cat:"أكشن",desc:"صيد الوحوش"},
- {name:"Final Fantasy VII Remake",console:"PS4",cat:"مغامرات",desc:"مغامرة وأكشن"},
- {name:"Dragon Quest XI S",console:"PS4",cat:"مغامرات",desc:"عالم خيالي"},
- {name:"Divinity: Original Sin 2",console:"PS4",cat:"مغامرات",desc:"مغامرة وأدوار"},
- {name:"Tetris Effect",console:"PS4",cat:"أطفال",desc:"ألغاز وتركيز"},
- {name:"Cuphead",console:"PS4",cat:"أطفال",desc:"مغامرات كرتونية"},
- {name:"Dredge",console:"PS4",cat:"مغامرات",desc:"صيد واستكشاف"},
- {name:"Sea of Stars",console:"PS4",cat:"مغامرات",desc:"مغامرة خيالية"},
- {name:"Spelunky 2",console:"PS4",cat:"مغامرات",desc:"استكشاف الكهوف"},
- {name:"Moving Out 2",console:"PS4",cat:"أطفال",desc:"لعبة جماعية ممتعة"},
- {name:"Among Us",console:"PS4",cat:"أطفال",desc:"خداع وتحقيق"},
- {name:"Fall Guys",console:"PS4",cat:"أطفال",desc:"تحديات ومنافسات"},
- {name:"Fortnite",console:"PS4",cat:"أكشن",desc:"باتل رويال"},
- {name:"Apex Legends",console:"PS4",cat:"أكشن",desc:"قتال وباتل رويال"},
- {name:"Overwatch 2",console:"PS4",cat:"أكشن",desc:"قتال جماعي"},
- {name:"Warframe",console:"PS4",cat:"أكشن",desc:"قتال وخيال علمي"},
- {name:"Destiny 2",console:"PS4",cat:"أكشن",desc:"تصويب ومغامرات"},
- {name:"Genshin Impact",console:"PS4",cat:"مغامرات",desc:"عالم مفتوح"}
- {name:"Borderlands 3",console:"PS4",cat:"أكشن",desc:"تصويب ومغامرات"},
- {name:"Tiny Tina's Wonderlands",console:"PS4",cat:"أكشن",desc:"مغامرة خيالية"},
- {name:"Control",console:"PS4",cat:"أكشن",desc:"قوى خارقة وغموض"},
- {name:"Alan Wake Remastered",console:"PS4",cat:"مغامرات",desc:"رعب وغموض"},
- {name:"A Plague Tale: Innocence",console:"PS4",cat:"مغامرات",desc:"قصة وبقاء"},
- {name:"A Plague Tale: Requiem",console:"PS4",cat:"مغامرات",desc:"مغامرة وقصة"},
- {name:"Metro Exodus",console:"PS4",cat:"أكشن",desc:"تصويب وبقاء"},
- {name:"Metro Redux",console:"PS4",cat:"أكشن",desc:"مغامرات وتصويب"},
- {name:"Wolfenstein II: The New Colossus",console:"PS4",cat:"أكشن",desc:"تصويب وحروب"},
- {name:"Prey",console:"PS4",cat:"أكشن",desc:"خيال علمي ورعب"},
- {name:"Dishonored 2",console:"PS4",cat:"أكشن",desc:"تسلل ومغامرات"},
- {name:"Deus Ex: Mankind Divided",console:"PS4",cat:"أكشن",desc:"خيال علمي وتسلل"},
- {name:"Thief",console:"PS4",cat:"أكشن",desc:"تسلل وسرقة"},
- {name:"Just Cause 3",console:"PS4",cat:"أكشن",desc:"عالم مفتوح وتفجيرات"},
- {name:"Just Cause 4",console:"PS4",cat:"أكشن",desc:"مغامرات وتحديات"},
- {name:"Sleeping Dogs: Definitive Edition",console:"PS4",cat:"أكشن",desc:"قتال وعالم مفتوح"},
- {name:"Saints Row IV: Re-Elected",console:"PS4",cat:"أكشن",desc:"عالم مفتوح وكوميديا"},
- {name:"Mad Max",console:"PS4",cat:"أكشن",desc:"قتال وقيادة"},
- {name:"L.A. Noire",console:"PS4",cat:"مغامرات",desc:"تحقيق وجرائم"},
- {name:"Yakuza 0",console:"PS4",cat:"أكشن",desc:"قتال وقصة يابانية"},
- {name:"Yakuza Kiwami",console:"PS4",cat:"أكشن",desc:"قتال ومغامرات"},
- {name:"Yakuza Kiwami 2",console:"PS4",cat:"أكشن",desc:"قصة وقتال"},
- {name:"Judgment",console:"PS4",cat:"أكشن",desc:"تحقيق ومغامرات"},
- {name:"The Outer Worlds",console:"PS4",cat:"مغامرات",desc:"خيال علمي واستكشاف"},
- {name:"Kingdom Come: Deliverance",console:"PS4",cat:"مغامرات",desc:"عالم تاريخي"},
- {name:"Dark Souls Remastered",console:"PS4",cat:"أكشن",desc:"قتال وتحديات صعبة"},
- {name:"Dark Souls II: Scholar of the First Sin",console:"PS4",cat:"أكشن",desc:"مغامرات ومعارك"},
- {name:"Dark Souls III",console:"PS4",cat:"أكشن",desc:"قتال وعالم مظلم"},
- {name:"Nioh",console:"PS4",cat:"أكشن",desc:"قتال الساموراي"},
- {name:"Nioh 2",console:"PS4",cat:"أكشن",desc:"وحوش ومحاربون"},
- {name:"Lies of P",console:"PS4",cat:"أكشن",desc:"مغامرة خيالية"},
- {name:"The Surge",console:"PS4",cat:"أكشن",desc:"قتال وخيال علمي"},
- {name:"The Surge 2",console:"PS4",cat:"أكشن",desc:"معارك وتحديات"},
- {name:"Darksiders III",console:"PS4",cat:"أكشن",desc:"مغامرات وقتال"},
- {name:"Darksiders Genesis",console:"PS4",cat:"أكشن",desc:"مغامرة وقتال"},
- {name:"Devil May Cry 5",console:"PS4",cat:"أكشن",desc:"قتال سريع"},
- {name:"Bayonetta",console:"PS4",cat:"أكشن",desc:"قتال خيالي"},
- {name:"Vanquish",console:"PS4",cat:"أكشن",desc:"تصويب سريع"},
- {name:"Metal Gear Solid V: The Phantom Pain",console:"PS4",cat:"أكشن",desc:"تسلل ومهمات"},
- {name:"Metal Gear Solid V: Ground Zeroes",console:"PS4",cat:"أكشن",desc:"تسلل ومغامرات"},
- {name:"Hitman 3",console:"PS4",cat:"أكشن",desc:"تخطيط وتسلل"},
- {name:"Hitman 2",console:"PS4",cat:"أكشن",desc:"مهمات واغتيالات"},
- {name:"Sniper Ghost Warrior Contracts",console:"PS4",cat:"أكشن",desc:"قنص ومهمات"},
- {name:"Sniper Ghost Warrior Contracts 2",console:"PS4",cat:"أكشن",desc:"قنص وتحديات"},
- {name:"Tom Clancy's Ghost Recon Wildlands",console:"PS4",cat:"أكشن",desc:"مهمات عسكرية"},
- {name:"Tom Clancy's Ghost Recon Breakpoint",console:"PS4",cat:"أكشن",desc:"قتال وتكتيك"},
- {name:"The Division",console:"PS4",cat:"أكشن",desc:"تصويب وتعاون"},
- {name:"The Division 2",console:"PS4",cat:"أكشن",desc:"مهمات جماعية"},
- {name:"Rainbow Six Siege",console:"PS4",cat:"أكشن",desc:"قتال تكتيكي"},
- {name:"Payday 2",console:"PS4",cat:"أكشن",desc:"سرقات وتعاون"}, 
- {name:"The Forest",console:"PS4",cat:"مغامرات",desc:"بقاء وغابة وأسرار"},
- ];
+ {name:"Gran Turismo 7",console:"PS5",cat:"سيارات",desc:"تجربة سباقات"}
+];
+
 const artImages=[
  "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80",
  "https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80",
@@ -612,6 +167,4 @@ document.querySelector(".hero-box").addEventListener("touchend",e=>{
  const diff=e.changedTouches[0].screenX-touchStart;
  if(Math.abs(diff)>45)showSlide(current+(diff>0?1:-1));
 },{passive:true});
-</script>
-</body>
-</html>
+ 
