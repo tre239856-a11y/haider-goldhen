@@ -356,7 +356,33 @@ footer{
 </main>
 <footer>© 2026 HAIDER & WATOOT — مؤسسة حيدر وتوت للألعاب الإلكترونية</footer>
 
-<script>
+const gameSlider = document.querySelector('.game-slider');
+const gameTrack = document.querySelector('.game-track');
+const gameSlides = document.querySelectorAll('.game-slide');
+
+let gameIndex = 0;
+
+function moveGameSlider(direction) {
+    gameIndex += direction;
+
+    if (gameIndex >= gameSlides.length) {
+        gameIndex = 0;
+    }
+
+    if (gameIndex < 0) {
+        gameIndex = gameSlides.length - 1;
+    }
+
+    gameTrack.style.transform =
+        `translateX(${gameIndex * 100}%)`;
+}
+
+setInterval(() => {
+    if (gameSlides.length) {
+        moveGameSlider(1);
+    }
+}, 3500);
+  <script>
 const games = [
  {name:"Crash Bandicoot",console:"PS1",cat:"مغامرات",desc:"مغامرات كلاسيكية ممتعة"},
  {name:"Tekken 3",console:"PS1",cat:"أكشن",desc:"قتال وتحديات"},
