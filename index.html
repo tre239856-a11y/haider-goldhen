@@ -652,7 +652,12 @@ document.querySelector(".hero-box").addEventListener("touchend",e=>{
  if(Math.abs(diff)>45)showSlide(current+(diff>0?1:-1));
 },{passive:true});
 
-</script>
+document.querySelectorAll(".platform").forEach(btn=>{
+ const consoleName=btn.dataset.console;
+ const count=games.filter(g=>g.console===consoleName).length;
+ btn.innerHTML += `<small style="display:block;font-size:11px;margin-top:4px">${count} لعبة</small>`;
+});
+  </script>
 
 <style>
 .slide:after {
