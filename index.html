@@ -240,9 +240,9 @@ footer{
 }
 
 /* حجم الصور على الهاتف */
-@media (max-width: 650px) {
+@media (max-width: 600px) {
   .slides .slide img {
-    height: 445px;
+    height: 420px;
   }
   }
 </style>
@@ -419,20 +419,9 @@ const games = [
  {name:"Call of Duty: Black Ops 7",console:"PS5",cat:"أكشن",desc:"تصويب ومغامرات"},
  {name:"لعبة سيارات جديدة",console:"PS5",cat:"سيارات",desc:"سباقات وتحديات"},
  {name:"Astro Bot",console:"PS5",cat:"أطفال",desc:"مغامرة عائلية ممتعة"},
- {name:"Gran Turismo 7",console:"PS5",cat:"سيارات",desc:"تجربة سباقات"},
- {name:"Red Dead Redemption 2",console:"PS4",cat:"مغامرات",desc:"عالم مفتوح وقصة ملحمية"},
- {name:"Ghost of Tsushima",console:"PS4",cat:"أكشن",desc:"محارب الساموراي"},
- {name:"Uncharted 4",console:"PS4",cat:"مغامرات",desc:"مغامرة وكنوز"},
- {name:"Resident Evil 4 Remake",console:"PS4",cat:"أكشن",desc:"رعب وبقاء"},
- {name:"Days Gone",console:"PS4",cat:"أكشن",desc:"عالم مفتوح ومغامرات"},
- {name:"Horizon Zero Dawn",console:"PS4",cat:"مغامرات",desc:"عالم مستقبلي"},
- {name:"Far Cry 6",console:"PS4",cat:"أكشن",desc:"مغامرات وقتال"},
- {name:"Assassin's Creed Valhalla",console:"PS4",cat:"مغامرات",desc:"عالم الفايكنغ"},
- {name:"Mortal Kombat 11",console:"PS4",cat:"أكشن",desc:"قتال ومنافسات"},
- {name:"Need for Speed Heat",console:"PS4",cat:"سيارات",desc:"سباقات شوارع"},
- {name:"UFC 4",console:"PS4",cat:"رياضة",desc:"فنون قتالية"},
- {name:"WWE 2K24",console:"PS4",cat:"رياضة",desc:"مصارعة احترافية"},
+ {name:"Gran Turismo 7",console:"PS5",cat:"سيارات",desc:"تجربة سباقات"}
 ];
+
 const artImages=[
  "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80",
  "https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80",
@@ -440,26 +429,7 @@ const artImages=[
  "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=80",
  "https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=700&q=80"
 ];
-const image=gameCovers[g.name] || artImages[games.indexOf(g)%artImages.length];
-"Red Dead Redemption 2":"https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-"Ghost of Tsushima":"https://cdn.cloudflare.steamstatic.com/steam/apps/2215430/header.jpg",
-"Uncharted 4":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
-"Resident Evil 4 Remake":"https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
-"Days Gone":"https://cdn.cloudflare.steamstatic.com/steam/apps/1259420/header.jpg",
-"Horizon Zero Dawn":"https://cdn.cloudflare.steamstatic.com/steam/apps/1151640/header.jpg",
-"Far Cry 6":"https://cdn.cloudflare.steamstatic.com/steam/apps/2369390/header.jpg",
-"Assassin's Creed Valhalla":"https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/header.jpg",
-"Mortal Kombat 11":"https://cdn.cloudflare.steamstatic.com/steam/apps/976310/header.jpg",
-"Need for Speed Heat":"https://cdn.cloudflare.steamstatic.com/steam/apps/1222680/header.jpg",
-"WWE 2K24":"https://cdn.cloudflare.steamstatic.com/steam/apps/2315690/header.jpg",
-"Crash Bandicoot":"https://cdn.cloudflare.steamstatic.com/steam/apps/731490/header.jpg",
-"GTA San Andreas":"https://cdn.cloudflare.steamstatic.com/steam/apps/12120/header.jpg",
-"GTA V":"https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-"The Last of Us":"https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg",
-"God of War":"https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg",
-"Spider-Man":"https://cdn.cloudflare.steamstatic.com/steam/apps/1817070/header.jpg",
-"Call of Duty: Black Ops 7":"https://cdn.cloudflare.steamstatic.com/steam/apps/2878980/header.jpg"
-};
+
 let selectedCategory="الكل";
 let selectedConsole="الكل";
 
@@ -473,7 +443,7 @@ function renderGames(){
  const grid=document.getElementById("gamesGrid");
  grid.innerHTML=list.map((g,i)=>{
   const message=encodeURIComponent("السلام عليكم، أريد الاستفسار عن لعبة "+g.name+" لجهاز "+g.console);
- const image=artImages[games.indexOf(g)%artImages.length];
+  const image=artImages[games.indexOf(g)%artImages.length];
   return `<article class="game-card">
    <div class="game-art" style="background-image:linear-gradient(0deg,#08101e66,#08101e22),url('${image}')">
     <span class="game-label">${g.console}</span><strong>${g.name}</strong>
@@ -540,10 +510,5 @@ document.querySelector(".hero-box").addEventListener("touchend",e=>{
  if(Math.abs(diff)>45)showSlide(current+(diff>0?1:-1));
 },{passive:true});
 </script>
-<style>
-.slide:after {
-  background: transparent !important;
-}
-</style>
 </body>
 </html>
