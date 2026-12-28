@@ -1,12 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080c18">
-<title>HAIDER & WATOOT | للألعاب الإلكترونية</title
-
+<title>HAIDER & WATOOT | للألعاب الإلكترونية</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
@@ -391,7 +389,7 @@ function moveGameSlider(direction) {
     }
 
     gameTrack.style.transform =
-        `translateX(${gameIndex * 100}%)`;
+        translateX(${gameIndex * 100}%);
 }
 
 setInterval(() => {
@@ -859,6 +857,7 @@ const games = [
  {name:"Construction Simulator",console:"PS4",cat:"محاكاة",desc:"قيادة معدات البناء"},
  {name:"Police Simulator Patrol Officers",console:"PS4",cat:"محاكاة",desc:"مهام شرطة ودوريات"}
 ];
+
 const artImages=[
  "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80",
  "https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80",
@@ -867,19 +866,6 @@ const artImages=[
  "https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=700&q=80"
 ];
 
-const gameCovers = {
- "God of War":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmu.jpg",
- "God of War Ragnarok":"https://images.igdb.com/igdb/image/upload/t_cover_big/co5s5v.jpg",
- "Marvel's Spider-Man":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
- "Ghost of Tsushima":"https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg",
- "The Last of Us Part II":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7i.jpg",
- "Uncharted 4":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1wyy.jpg",
- "The Last of Us Remastered":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7i.jpg",
- "Uncharted 4":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1wyy.jpg",
- "Horizon Zero Dawn":"https://images.igdb.com/igdb/image/upload/t_1080p/ayacax1kkj9f76z0oepo.jpg",
- "The Last of Us Part II":"https://images.igdb.com/igdb/image/upload/t_1080p/murzziwvvmzacglj5ch5.jpg",
- "Ghost of Tsushima":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7f.jpg"
-}; 
 let selectedCategory="الكل";
 let selectedConsole="الكل";
 
@@ -893,7 +879,7 @@ function renderGames(){
  const grid=document.getElementById("gamesGrid");
  grid.innerHTML=list.map((g,i)=>{
   const message=encodeURIComponent("السلام عليكم، أريد الاستفسار عن لعبة "+g.name+" لجهاز "+g.console);
-  const image=gameCovers[g.name] || artImages[games.indexOf(g)%artImages.length];
+  const image=artImages[games.indexOf(g)%artImages.length];
   return `<article class="game-card">
    <div class="game-art" style="background-image:linear-gradient(0deg,#08101e66,#08101e22),url('${image}')">
     <span class="game-label">${g.console}</span><strong>${g.name}</strong>
@@ -963,7 +949,7 @@ document.querySelector(".hero-box").addEventListener("touchend",e=>{
 document.querySelectorAll(".platform").forEach(btn=>{
  const consoleName=btn.dataset.console;
  const count=games.filter(g=>g.console===consoleName).length;
- btn.innerHTML += `<small style="display:block;font-size:11px;margin-top:4px">${count} لعبة</small>`;
+ btn.innerHTML += <small style="display:block;font-size:11px;margin-top:4px">${count} لعبة</small>;
 });
   </script>
 
@@ -972,12 +958,5 @@ document.querySelectorAll(".platform").forEach(btn=>{
   background: transparent !important;
 }
 </style>
-.game-card img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  display: block;
-  border-radius: 12px;
-  background: #080c18;
-}
+
 </head>
