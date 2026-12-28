@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -389,7 +390,7 @@ function moveGameSlider(direction) {
     }
 
     gameTrack.style.transform =
-        translateX(${gameIndex * 100}%);
+        `translateX(${gameIndex * 100}%)`;
 }
 
 setInterval(() => {
@@ -949,7 +950,7 @@ document.querySelector(".hero-box").addEventListener("touchend",e=>{
 document.querySelectorAll(".platform").forEach(btn=>{
  const consoleName=btn.dataset.console;
  const count=games.filter(g=>g.console===consoleName).length;
- btn.innerHTML += <small style="display:block;font-size:11px;margin-top:4px">${count} لعبة</small>;
+ btn.innerHTML += `<small style="display:block;font-size:11px;margin-top:4px">${count} لعبة</small>`;
 });
   </script>
 
