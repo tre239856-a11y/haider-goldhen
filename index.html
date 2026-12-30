@@ -871,19 +871,44 @@ const uniqueGames = games.filter(g => {
 });
 
 games.splice(0, games.length, ...uniqueGames);
-// أغلفة الألعاب
-const gameCovers = {
-  "God of War":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmu.jpg",
-  "God of War Ragnarok":"https://images.igdb.com/igdb/image/upload/t_cover_big/co5s5v.jpg",
-  "Marvel's Spider-Man":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
-  "Ghost of Tsushima":"https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg",
-  "The Last of Us":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7f.jpg",
-  "Grand Theft Auto V":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1tmu.jpg",
-  "Minecraft":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1x7d.jpg",
-  "Tekken 3":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1wyy.jpg",
-  "Crash Bandicoot":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7h.jpg",
-  "Uncharted 4":"https://images.igdb.com/igdb/image/upload/t_cover_big/co1r7g.jpg"
-};
+// نظام صور جميع الألعاب
+const gameCovers = {};
+
+async function getGameCover(name) {
+  if (gameCovers[name]) return gameCovers[name];
+
+  try {
+    const url = "https://en.wikipedia.org/w/api.php?" +
+      new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrsearch: name + " video game",
+        gsrnamespace: "0",
+        gsrlimit: "1",
+        prop: "pageimages",
+        piprop: "thumbnail",
+        pithumbsize: "600",
+        format: "json",
+        origin: "*"
+      });
+
+    const response = await fetch(url);
+    const data = await response.json();
+    const pages = data.query?.pages;
+
+    if (pages) {
+      const page = Object.values(pages)[0];
+      if (page.thumbnail?.source) {
+        gameCovers[name] = page.thumbnail.source;
+        return gameCovers[name];
+      }
+    }
+  } catch (error) {
+    console.log("تعذر تحميل صورة:", name);
+  }
+
+  return null;
+}
   const artImages=[
  "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80",
  "https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80",
@@ -909,10 +934,12 @@ function renderGames(){
   return `<article class="game-card">
    <div class="game-art">
     <img
-      src="${gameCovers[g.name] || image}"
-      alt="${g.name}"
-      loading="lazy"
-      onerror="this.src='${image}'"
+ class="game-cover"
+ data-game="${g.name}"
+ src="${image}"
+ alt="${g.name}"
+ loading="lazy"
+ onerror="this.src='${image}'"
     >
     <span class="game-label">${g.console}</span>
     <strong>${g.name}</strong>
