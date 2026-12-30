@@ -871,26 +871,14 @@ const uniqueGames = games.filter(g => {
 });
 
 games.splice(0, games.length, ...uniqueGames);
-// نظام صور جميع الألعاب
+// جلب أغلفة الألعاب تلقائياً
 const gameCovers = {};
 
 async function getGameCover(name) {
   if (gameCovers[name]) return gameCovers[name];
 
   try {
-    const url = "https://en.wikipedia.org/w/api.php?" +
-      new URLSearchParams({
-        action: "query",
-        generator: "search",
-        gsrsearch: name + " video game",
-        gsrnamespace: "0",
-        gsrlimit: "1",
-        prop: "pageimages",
-        piprop: "thumbnail",
-        pithumbsize: "600",
-        format: "json",
-        origin: "*"
-      });
+    const url = `https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(name + " video game")}&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*`;
 
     const response = await fetch(url);
     const data = await response.json();
@@ -898,15 +886,21 @@ async function getGameCover(name) {
 
     if (pages) {
       const page = Object.values(pages)[0];
-      if (page.thumbnail?.source) {
-        gameCovers[name] = page.thumbnail.source;
-        return gameCovers[name];
-      }
+      gameCovers[name] = page.thumbnail?.source || "";
+      return gameCovers[name];
     }
   } catch (error) {
-    console.log("تعذر تحميل صورة:", name);
+    console.log("لم يتم جلب غلاف:", name);
   }
 
+  return "";
+}
+
+// تحميل أغلفة أول 100 لعبة
+async function loadFirst100Covers() {
+  for (const game of games.slice(0, 100)) {
+    await getGameCover(game.name);
+  }
   return null;
 }
   const artImages=[
