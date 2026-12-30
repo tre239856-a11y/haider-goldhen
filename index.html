@@ -858,7 +858,19 @@ const games = [
  {name:"Construction Simulator",console:"PS4",cat:"محاكاة",desc:"قيادة معدات البناء"},
  {name:"Police Simulator Patrol Officers",console:"PS4",cat:"محاكاة",desc:"مهام شرطة ودوريات"}
 ];
+// حذف الألعاب المتطابقة على نفس الجهاز
+const seenGames = new Set();
 
+const uniqueGames = games.filter(g => {
+  const key = g.name.trim().toLowerCase() + "|" + g.console;
+
+  if (seenGames.has(key)) return false;
+
+  seenGames.add(key);
+  return true;
+});
+
+games.splice(0, games.length, ...uniqueGames);
 const artImages=[
  "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=700&q=80",
  "https://images.unsplash.com/photo-1603481546238-487240415921?auto=format&fit=crop&w=700&q=80",
