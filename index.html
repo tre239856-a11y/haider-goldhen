@@ -933,14 +933,13 @@ function renderGames(){
   const image=artImages[games.indexOf(g)%artImages.length];
   return `<article class="game-card">
    <div class="game-art">
-    <img
+  <img
  class="game-cover"
  data-game="${g.name}"
  src="${image}"
  alt="${g.name}"
  loading="lazy"
- onerror="this.src='${image}'"
-    >
+>
     <span class="game-label">${g.console}</span>
     <strong>${g.name}</strong>
    </div>
