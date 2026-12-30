@@ -955,6 +955,13 @@ function renderGames(){
    </div>
   </article>`;
  }).join("");
+  grid.querySelectorAll(".game-cover").forEach(async (img) => {
+  const cover = await getGameCover(img.dataset.game);
+  if (cover) {
+    img.src = cover;
+  }
+
+}); 
  document.getElementById("empty").style.display=list.length?"none":"block";
 }
 
